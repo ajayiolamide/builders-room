@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Builders' Room — Apply for a Hot Seat</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;--bg2:#f7f6f3;--bg3:#efede8;
+  --text:#1a1a18;--text2:#5f5e5a;--text3:#99988f;
+  --border:rgba(0,0,0,0.1);--border2:rgba(0,0,0,0.16);
+  --green:#3B6D11;--green-bg:#EAF3DE;
+  --r:10px;--r-lg:14px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.wrap{max-width:540px;margin:0 auto;padding:1.5rem 1.25rem 5rem}
+.hero{text-align:center;padding:2.5rem 0 2rem}
+.logo{width:54px;height:54px;border-radius:15px;background:#1a1a18;display:inline-flex;align-items:center;justify-content:center;margin-bottom:1.25rem}
+.logo i{font-size:26px;color:#f1efe8}
+.hero h1{font-size:28px;font-weight:500;line-height:1.25;margin-bottom:10px}
+.hero p{font-size:15px;color:var(--text2);line-height:1.75;max-width:380px;margin:0 auto 1.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text2);background:var(--bg2);border:0.5px solid var(--border2);border-radius:20px;padding:5px 13px}
+.chip i{font-size:14px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+.slots-bar{background:var(--bg2);border-radius:var(--r);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.slots-left{font-size:13px;color:var(--text2)}
+.slots-dots{display:flex;gap:6px}
+.sdot{width:11px;height:11px;border-radius:50%;background:#1a1a18}
+.sdot.open{background:var(--bg);border:1.5px solid var(--border2)}
+.prog-wrap{margin-bottom:2rem}
+.prog-labels{display:flex;margin-bottom:8px}
+.pl{font-size:11px;color:var(--text3);text-align:center;flex:1;transition:color .2s}
+.pl.done{color:var(--green);font-weight:500}
+.pl.active{color:var(--text);font-weight:500}
+.prog-track{height:3px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:#1a1a18;border-radius:2px;transition:width .4s ease}
+.step{display:none}
+.step.active{display:block;animation:fadeUp .3s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.step-head{margin-bottom:1.5rem}
+.step-num{font-size:11px;font-weight:500;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.step-head h2{font-size:22px;font-weight:500;line-height:1.3}
+.step-head p{font-size:14px;color:var(--text2);margin-top:5px;line-height:1.65}
+.field{margin-bottom:1.25rem}
+.field label{display:block;font-size:13px;font-weight:500;margin-bottom:7px}
+.field input,.field textarea{width:100%;font-size:15px;font-family:'DM Sans',sans-serif;border:1px solid var(--border2);border-radius:var(--r);padding:12px 14px;color:var(--text);background:var(--bg);outline:none;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field textarea:focus{border-color:#1a1a18;box-shadow:0 0 0 3px rgba(26,26,24,.06)}
+.field textarea{min-height:105px;resize:vertical;line-height:1.6}
+.hint{font-size:12px;color:var(--text3);margin-top:5px;line-height:1.5}
+.char-count{font-size:11px;color:var(--text3);text-align:right;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:420px){.grid2{grid-template-columns:1fr}}
+.opt{font-weight:400;color:var(--text3);font-size:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}
+.pill{padding:9px 16px;border-radius:24px;font-size:13px;cursor:pointer;border:1px solid var(--border2);color:var(--text2);background:var(--bg);transition:all .15s;display:inline-flex;align-items:center;gap:6px;-webkit-tap-highlight-color:transparent;user-select:none}
+.pill i{font-size:15px}
+.pill.sel{background:#1a1a18;color:#f1efe8;border-color:#1a1a18}
+.pill:active{transform:scale(.97)}
+.scale-row{display:flex;gap:6px;margin-top:8px}
+.scale-btn{flex:1;padding:12px 4px;border:1px solid var(--border2);border-radius:var(--r);font-size:14px;font-weight:500;cursor:pointer;color:var(--text2);background:var(--bg);transition:all .15s;font-family:'DM Sans',sans-serif;-webkit-tap-highlight-color:transparent}
+.scale-btn.sel{background:#1a1a18;color:#f1efe8;border-color:#1a1a18}
+.scale-btn:active{transform:scale(.96)}
+.scale-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:5px}
+.next-btn{width:100%;padding:15px;font-size:15px;font-weight:500;cursor:pointer;background:#1a1a18;color:#f1efe8;border:none;border-radius:var(--r);transition:opacity .15s;margin-top:.5rem;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'DM Sans',sans-serif;-webkit-tap-highlight-color:transparent}
+.next-btn:hover{opacity:.87}
+.next-btn:active{opacity:.7}
+.next-btn:disabled{opacity:.5;cursor:not-allowed}
+.back-btn{width:100%;padding:13px;font-size:14px;cursor:pointer;background:none;color:var(--text2);border:1px solid var(--border);border-radius:var(--r);margin-top:8px;transition:all .15s;font-family:'DM Sans',sans-serif;-webkit-tap-highlight-color:transparent}
+.back-btn:hover{background:var(--bg2)}
+.review-card{background:var(--bg2);border-radius:var(--r-lg);padding:1.25rem;margin-bottom:1.25rem}
+.rrow{display:flex;gap:12px;padding:9px 0;border-bottom:.5px solid var(--border)}
+.rrow:last-child{border-bottom:none;padding-bottom:0}
+.rkey{font-size:12px;color:var(--text3);min-width:100px;padding-top:2px;flex-shrink:0}
+.rval{font-size:13px;color:var(--text);line-height:1.55;flex:1;word-break:break-word}
+.success-wrap{text-align:center;padding:3rem 1rem 2rem;display:none}
+.success-circle{width:68px;height:68px;border-radius:50%;background:var(--green-bg);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1.25rem}
+.success-circle i{font-size:30px;color:var(--green)}
+.success-wrap h2{font-size:24px;font-weight:500;margin-bottom:8px}
+.success-wrap p{font-size:14px;color:var(--text2);line-height:1.75;max-width:340px;margin:0 auto}
+.what-next{background:var(--bg2);border-radius:var(--r-lg);padding:1.25rem;margin-top:1.75rem;text-align:left}
+.what-next h3{font-size:13px;font-weight:500;margin-bottom:12px}
+.nitem{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:13px;color:var(--text2);line-height:1.55}
+.nitem:last-child{margin-bottom:0}
+.nitem i{font-size:16px;color:var(--text3);margin-top:1px;flex-shrink:0}
+.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+::placeholder{color:var(--text3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="logo"><i class="ti ti-tool"></i></div>
+    <h1>Builders' Room</h1>
+    <p>Every Wednesday, founders and builders bring their hardest challenges. We work through them live — no slides, no fluff. Apply for a hot seat.</p>
+    <div class="chips">
+      <span class="chip"><span class="live-dot"></span>&nbsp;Wednesday sessions</span>
+      <span class="chip"><i class="ti ti-users"></i> 5 hot seats only</span>
+      <span class="chip"><i class="ti ti-clock"></i> 90 minutes</span>
+    </div>
+  </div>
+
+  <div id="main-form">
+    <div class="slots-bar">
+      <span class="slots-left" id="slots-text">Loading slots...</span>
+      <div class="slots-dots" id="slots-dots"></div>
+    </div>
+
+    <div class="prog-wrap">
+      <div class="prog-labels">
+        <span class="pl active" id="pl-1">You</span>
+        <span class="pl" id="pl-2">What</span>
+        <span class="pl" id="pl-3">Challenge</span>
+        <span class="pl" id="pl-4">Context</span>
+        <span class="pl" id="pl-5">Review</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:20%"></div></div>
+    </div>
+
+    <div id="step-1" class="step active">
+      <div class="step-head">
+        <div class="step-num">Step 1 of 5</div>
+        <h2>First, who are you?</h2>
+        <p>Tell us your name and the best way to reach you.</p>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>First name</label><input type="text" id="fname" placeholder="Tunde" autocomplete="given-name"/></div>
+        <div class="field"><label>Last name</label><input type="text" id="lname" placeholder="Ajayi" autocomplete="family-name"/></div>
+      </div>
+      <div class="field">
+        <label>WhatsApp number</label>
+        <input type="tel" id="phone" placeholder="+234 800 000 0000" autocomplete="tel"/>
+        <div class="hint">We'll confirm your slot via WhatsApp.</div>
+      </div>
+      <div class="field">
+        <label>Email <span class="opt">(optional)</span></label>
+        <input type="email" id="email" placeholder="you@company.com" autocomplete="email"/>
+      </div>
+      <button class="next-btn" onclick="goStep(2)">Continue <i class="ti ti-arrow-right"></i></button>
+    </div>
+
+    <div id="step-2" class="step">
+      <div class="step-head">
+        <div class="step-num">Step 2 of 5</div>
+        <h2>What are you building?</h2>
+        <p>Give us the one-liner. No pitch decks needed.</p>
+      </div>
+      <div class="field">
+        <label>Describe what you're building</label>
+        <input type="text" id="building" placeholder="e.g. A B2B logistics tool for SMEs in West Africa"/>
+        <div class="hint">One sentence is perfect.</div>
+      </div>
+      <div class="field">
+        <label>What stage are you at?</label>
+        <div class="pills" id="stage-pills">
+          <div class="pill" onclick="selectPill('stage','Idea',this)"><i class="ti ti-bulb"></i> Idea</div>
+          <div class="pill" onclick="selectPill('stage','MVP',this)"><i class="ti ti-code"></i> MVP</div>
+          <div class="pill" onclick="selectPill('stage','Early users',this)"><i class="ti ti-users"></i> Early users</div>
+          <div class="pill" onclick="selectPill('stage','Growing',this)"><i class="ti ti-trending-up"></i> Growing</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Which area does your challenge fall under?</label>
+        <div class="pills" id="area-pills">
+          <div class="pill" onclick="selectPill('area','Product',this)"><i class="ti ti-layout"></i> Product</div>
+          <div class="pill" onclick="selectPill('area','Growth',this)"><i class="ti ti-rocket"></i> Growth</div>
+          <div class="pill" onclick="selectPill('area','Strategy',this)"><i class="ti ti-compass"></i> Strategy</div>
+          <div class="pill" onclick="selectPill('area','Fundraising',this)"><i class="ti ti-coin"></i> Fundraising</div>
+          <div class="pill" onclick="selectPill('area','Marketing',this)"><i class="ti ti-speakerphone"></i> Marketing</div>
+          <div class="pill" onclick="selectPill('area','Hiring',this)"><i class="ti ti-user-plus"></i> Hiring</div>
+          <div class="pill" onclick="selectPill('area','Operations',this)"><i class="ti ti-settings"></i> Operations</div>
+        </div>
+      </div>
+      <button class="next-btn" onclick="goStep(3)">Continue <i class="ti ti-arrow-right"></i></button>
+      <button class="back-btn" onclick="goStep(1)">Back</button>
+    </div>
+
+    <div id="step-3" class="step">
+      <div class="step-head">
+        <div class="step-num">Step 3 of 5</div>
+        <h2>What's the real challenge?</h2>
+        <p>Don't make it sound good. Make it sound true.</p>
+      </div>
+      <div class="field">
+        <label>Describe what's stuck</label>
+        <textarea id="challenge" placeholder="Be specific. The more honest you are, the more useful the session will be." oninput="updateCount('challenge','ch-count',300)"></textarea>
+        <div class="char-count"><span id="ch-count">0</span> / 300</div>
+        <div class="hint">Specific problems get sharper answers than vague ones.</div>
+      </div>
+      <div class="field">
+        <label>How long has this been a problem?</label>
+        <div class="pills" id="duration-pills">
+          <div class="pill" onclick="selectPill('duration','Under 2 weeks',this)">Under 2 weeks</div>
+          <div class="pill" onclick="selectPill('duration','2–4 weeks',this)">2–4 weeks</div>
+          <div class="pill" onclick="selectPill('duration','1–3 months',this)">1–3 months</div>
+          <div class="pill" onclick="selectPill('duration','3+ months',this)">3+ months</div>
+        </div>
+      </div>
+      <button class="next-btn" onclick="goStep(4)">Continue <i class="ti ti-arrow-right"></i></button>
+      <button class="back-btn" onclick="goStep(2)">Back</button>
+    </div>
+
+    <div id="step-4" class="step">
+      <div class="step-head">
+        <div class="step-num">Step 4 of 5</div>
+        <h2>A little more context</h2>
+        <p>This helps us go deeper in the session.</p>
+      </div>
+      <div class="field">
+        <label>What have you already tried?</label>
+        <textarea id="tried" placeholder="What solutions have you attempted? What didn't work and why?" oninput="updateCount('tried','tr-count',250)" style="min-height:90px"></textarea>
+        <div class="char-count"><span id="tr-count">0</span> / 250</div>
+      </div>
+      <div class="field">
+        <label>What does a good outcome look like after the session?</label>
+        <input type="text" id="outcome" placeholder="e.g. A clear next step I can act on this week"/>
+      </div>
+      <div class="field">
+        <label>How urgent is this for you right now?</label>
+        <div class="scale-row" id="urgency-scale">
+          <button class="scale-btn" onclick="selectScale(this,1)">1</button>
+          <button class="scale-btn" onclick="selectScale(this,2)">2</button>
+          <button class="scale-btn" onclick="selectScale(this,3)">3</button>
+          <button class="scale-btn" onclick="selectScale(this,4)">4</button>
+          <button class="scale-btn" onclick="selectScale(this,5)">5</button>
+        </div>
+        <div class="scale-labels"><span>Not urgent</span><span>On fire 🔥</span></div>
+      </div>
+      <button class="next-btn" onclick="goStep(5)">Review my application <i class="ti ti-arrow-right"></i></button>
+      <button class="back-btn" onclick="goStep(3)">Back</button>
+    </div>
+
+    <div id="step-5" class="step">
+      <div class="step-head">
+        <div class="step-num">Step 5 of 5</div>
+        <h2>Looks good — review before submitting.</h2>
+        <p>Make sure everything is right. You can go back to edit.</p>
+      </div>
+      <div class="review-card" id="review-content"></div>
+      <button class="next-btn" id="submit-btn" onclick="submitForm()">
+        <span id="btn-text"><i class="ti ti-send"></i>&nbsp; Submit application</span>
+        <div class="spinner" id="spinner"></div>
+      </button>
+      <button class="back-btn" onclick="goStep(4)">Edit answers</button>
+    </div>
+  </div>
+
+  <div class="success-wrap" id="success-wrap">
+    <div class="success-circle"><i class="ti ti-circle-check"></i></div>
+    <h2>You're in the queue 🎉</h2>
+    <p>Application received. You'll hear back on WhatsApp within 24 hours to confirm your spot for Wednesday's session.</p>
+    <div class="what-next">
+      <h3>What happens next</h3>
+      <div class="nitem"><i class="ti ti-message-circle"></i><span>WhatsApp confirmation within 24 hours — approved or waitlisted</span></div>
+      <div class="nitem"><i class="ti ti-calendar"></i><span>If approved, you'll get the session link 24 hours before Wednesday</span></div>
+      <div class="nitem"><i class="ti ti-bulb"></i><span>Come ready to describe your problem clearly in 2 minutes</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────
+// PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE (same URL in both files)
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbymeaT63de7E32i54f7EXAQs8OUq788MFWd6i5F-7ybBonsxc4tLrkvYEA-6JJnFdhT/exec";
+// ─────────────────────────────────────────────────────────────────
+
+const d = { stage:'', area:'', duration:'', urgency:0 };
+
+async function loadSlots() {
+  try {
+    const res = await fetch(SCRIPT_URL + '?action=slots');
+    const data = await res.json();
+    const open = data.slotsOpen;
+    document.getElementById('slots-text').textContent = open + ' of ' + data.maxSlots + ' slots remaining';
+    const el = document.getElementById('slots-dots');
+    el.innerHTML = '';
+    for (let i = 0; i < data.maxSlots; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'sdot' + (i < open ? '' : ' open');
+      el.appendChild(dot);
+    }
+  } catch(e) {
+    document.getElementById('slots-text').textContent = '5 slots available';
+    const el = document.getElementById('slots-dots');
+    el.innerHTML = '';
+    for (let i = 0; i < 5; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'sdot';
+      el.appendChild(dot);
+    }
+  }
+}
+
+function goStep(n) {
+  if (n === 2 && !v1()) return;
+  if (n === 3 && !v2()) return;
+  if (n === 4 && !v3()) return;
+  if (n === 5) buildReview();
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('step-' + n);
+  el.classList.remove('active');
+  void el.offsetWidth;
+  el.classList.add('active');
+  document.getElementById('prog-fill').style.width = (n / 5 * 100) + '%';
+  ['pl-1','pl-2','pl-3','pl-4','pl-5'].forEach((id, i) => {
+    const l = document.getElementById(id);
+    l.classList.remove('active','done');
+    if (i + 1 === n) l.classList.add('active');
+    else if (i + 1 < n) l.classList.add('done');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function v1() {
+  if (!g('fname')) { alert('Please enter your first name.'); return false; }
+  if (!g('phone')) { alert('Please enter your WhatsApp number.'); return false; }
+  return true;
+}
+function v2() {
+  if (!g('building')) { alert('Please describe what you\'re building.'); return false; }
+  if (!d.stage) { alert('Please select your stage.'); return false; }
+  if (!d.area) { alert('Please select a challenge area.'); return false; }
+  return true;
+}
+function v3() {
+  if (!g('challenge')) { alert('Please describe your challenge.'); return false; }
+  return true;
+}
+function g(id) { return document.getElementById(id).value.trim(); }
+
+function selectPill(group, val, el) {
+  d[group] = val;
+  const map = { stage:'stage-pills', area:'area-pills', duration:'duration-pills' };
+  document.querySelectorAll('#' + map[group] + ' .pill').forEach(p => p.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function selectScale(btn, val) {
+  d.urgency = val;
+  document.querySelectorAll('#urgency-scale .scale-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function updateCount(inputId, countId, max) {
+  const val = document.getElementById(inputId).value;
+  const el = document.getElementById(countId);
+  el.textContent = val.length;
+  el.style.color = val.length > max ? '#A32D2D' : '';
+}
+function buildReview() {
+  const rows = [
+    ['Name', g('fname') + ' ' + g('lname')],
+    ['WhatsApp', g('phone')],
+    ['Email', g('email') || '—'],
+    ['Building', g('building')],
+    ['Stage', d.stage || '—'],
+    ['Challenge area', d.area || '—'],
+    ['The challenge', g('challenge')],
+    ['Duration', d.duration || '—'],
+    ['Already tried', g('tried') || '—'],
+    ['Desired outcome', g('outcome') || '—'],
+    ['Urgency', d.urgency ? d.urgency + ' / 5' : '—'],
+  ];
+  document.getElementById('review-content').innerHTML = rows.map(r =>
+    '<div class="rrow"><div class="rkey">' + r[0] + '</div><div class="rval">' + r[1] + '</div></div>'
+  ).join('');
+}
+
+async function submitForm() {
+  const btn = document.getElementById('submit-btn');
+  const txt = document.getElementById('btn-text');
+  const spin = document.getElementById('spinner');
+  btn.disabled = true;
+  txt.style.display = 'none';
+  spin.style.display = 'block';
+
+  const payload = {
+    action: 'submit',
+    name: g('fname') + ' ' + g('lname'),
+    phone: g('phone'),
+    email: g('email') || '',
+    building: g('building'),
+    stage: d.stage || '',
+    area: d.area || '',
+    challenge: g('challenge'),
+    duration: d.duration || '',
+    tried: g('tried') || '',
+    outcome: g('outcome') || '',
+    urgency: d.urgency || 0,
+    submittedAt: new Date().toLocaleString('en-GB', { timeZone: 'Africa/Lagos', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' })
+  };
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    document.getElementById('main-form').style.display = 'none';
+    document.getElementById('success-wrap').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch(e) {
+    btn.disabled = false;
+    txt.style.display = 'flex';
+    spin.style.display = 'none';
+    alert('Something went wrong. Please try again.');
+  }
+}
+
+loadSlots();
+</script>
+</body>
+</html>
